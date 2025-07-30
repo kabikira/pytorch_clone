@@ -2,9 +2,8 @@ allprojects {
     buildscript {
         ext {
             minSdkVersion = 21
-            targetSdkVersion = 28
-            compileSdkVersion = 28
-            buildToolsVersion = '28.0.3'
+            targetSdkVersion = 35
+            compileSdkVersion = 35
 
             coreVersion = "1.2.0"
             extJUnitVersion = "1.1.1"
@@ -20,18 +19,17 @@ allprojects {
             google()
             mavenLocal()
             mavenCentral()
-            jcenter()
         }
 
         dependencies {
-            classpath 'com.android.tools.build:gradle:4.1.2'
-            classpath 'com.vanniktech:gradle-maven-publish-plugin:0.14.2'
+            classpath 'com.android.tools.build:gradle:8.11.1'
+            classpath 'com.vanniktech:gradle-maven-publish-plugin:0.34.0'
         }
     }
 
     repositories {
         google()
-        jcenter()
+        mavenCentral()
     }
 }
 

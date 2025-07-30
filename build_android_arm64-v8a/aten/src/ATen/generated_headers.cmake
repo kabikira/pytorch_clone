@@ -1,0 +1,21 @@
+set(
+generated_headers
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CPUFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CPUFunctions_inl.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeExplicitAutogradFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeExplicitAutogradFunctions_inl.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeExplicitAutogradNonFunctionalFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeExplicitAutogradNonFunctionalFunctions_inl.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeImplicitAutogradFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeImplicitAutogradFunctions_inl.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeImplicitAutogradNestedTensorFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/CompositeImplicitAutogradNestedTensorFunctions_inl.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/Functions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/MethodOperators.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/NativeFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/NativeMetaFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/Operators.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/RedispatchFunctions.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/RegistrationDeclarations.h"
+    "/Users/crafto/pytorch/build_android_arm64-v8a/aten/src/ATen/VmapGeneratedPlumbing.h"
+)

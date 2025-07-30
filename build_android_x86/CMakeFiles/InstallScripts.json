@@ -1,0 +1,31 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/crafto/pytorch/build_android_x86/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/pthreadpool/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/FXdiv/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/cpuinfo/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/pytorch_qnnpack/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/clog/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/psimd/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/fp16/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/NNPACK/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/confu-deps/XNNPACK/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/third_party/fmt/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/torch/headeronly/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/c10/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/c10/test/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/c10/benchmark/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/aten/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/aten/src/ATen/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/aten/src/ATen/quantized/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/aten/src/ATen/nnapi/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/core/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/serialize/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/utils/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/perfkernels/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_x86/caffe2/torch/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -1,0 +1,12 @@
+prefix=/Users/crafto/pytorch/build_android_arm64-v8a/install
+exec_prefix=/Users/crafto/pytorch/build_android_arm64-v8a/install
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libcpuinfo
+Description: Library to detect essential performance optimization information about host CPU.
+Version: 
+URL: 
+Libs: -L${libdir} -lcpuinfo
+Cflags: -I${includedir}
+

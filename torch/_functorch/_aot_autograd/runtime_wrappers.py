@@ -41,7 +41,6 @@ from torch.utils._python_dispatch import is_traceable_wrapper_subclass
 from .. import config
 from .collect_metadata_analysis import run_functionalized_fw_and_collect_metadata
 from .functional_utils import gen_alias_from_base
-from .graph_capture_wrappers import aot_dispatch_subclass
 from .input_output_analysis import (
     compute_overlapping_inputs,
     create_synthetic_base_metadata,
@@ -51,7 +50,6 @@ from .logging_utils import describe_input, format_guard_bug_msg, track_graph_com
 from .schemas import (
     AOTConfig,
     CompilerWrapper,
-    InductorWrapper,
     InputAliasInfo,
     MemoryFormatMeta,
     MutationType,
@@ -67,6 +65,7 @@ from .subclass_utils import (
     runtime_unwrap_tensor_subclasses,
     wrap_tensor_subclasses,
 )
+from .traced_function_transforms import aot_dispatch_subclass
 from .utils import (
     call_func_at_runtime_with_args,
     make_boxed_func,
@@ -459,7 +458,7 @@ def _create_runtime_wrapper(
 
 
 @dataclass
-class FunctionalizedRngRuntimeWrapper(InductorWrapper):
+class FunctionalizedRngRuntimeWrapper(CompilerWrapper):
     # TODO: I would love to get rid of this argument, but it's
     # Wrapped pretty tightly around our aot_dispatch_autograd logic.
     # Specifically, tensors_saved_for_backwards_slice's value is both used for calculating indices
@@ -471,12 +470,12 @@ class FunctionalizedRngRuntimeWrapper(InductorWrapper):
 
     def pre_compile(
         self,
-        flat_fn: torch.fx.GraphModule,
+        flat_fn,
         flat_args,
         aot_config,
         *,
         fw_metadata,
-    ) -> None:
+    ) -> tuple[Callable, list[Tensor], ViewAndMutationMeta]:
         if config.functionalize_rng_ops:
             # Update example inputs for the fw_compiler
             fake_mode = detect_fake_mode()
@@ -485,6 +484,7 @@ class FunctionalizedRngRuntimeWrapper(InductorWrapper):
             # We are not clearing flat_args here because
             # 1) There is a check in the debug compiler at the end
             # 2) It does not matter as these are fake tensors
+        return flat_fn, flat_args, fw_metadata
 
     def post_compile(
         self,
@@ -533,7 +533,7 @@ class FunctionalizedRngRuntimeWrapper(InductorWrapper):
 
 
 @dataclass
-class FakifiedOutWrapper(InductorWrapper):
+class FakifiedOutWrapper(CompilerWrapper):
     out_metas: list[torch.Tensor] = field(default_factory=list)
     # TracingContext.fwd_output_strides
     # Generated from actually doing compile
@@ -548,7 +548,7 @@ class FakifiedOutWrapper(InductorWrapper):
         aot_config,
         *,
         fw_metadata,
-    ) -> None:
+    ) -> tuple[Callable, list[Tensor], ViewAndMutationMeta]:
         tracing_context = torch._guards.TracingContext.try_get()
         if tracing_context and tracing_context.fakify_first_call:
             self.out_metas = [
@@ -556,6 +556,7 @@ class FakifiedOutWrapper(InductorWrapper):
             ]
         else:
             self.needs_post_compile = False
+        return fw_module, flat_args, fw_metadata
 
     def _compute_output_meta_with_inductor_strides(self):
         out = self.out_metas

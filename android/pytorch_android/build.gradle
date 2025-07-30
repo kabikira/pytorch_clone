@@ -1,10 +1,9 @@
 apply plugin: 'com.android.library'
-apply plugin: 'maven'
 
 android {
+    namespace = "org.pytorch"
     compileSdkVersion rootProject.compileSdkVersion
-    buildToolsVersion rootProject.buildToolsVersion
-
+    ndkVersion "28.2.13676358"
     defaultConfig {
         minSdkVersion rootProject.minSdkVersion
         targetSdkVersion rootProject.targetSdkVersion
@@ -98,10 +97,10 @@ dependencies {
 
 apply from: rootProject.file('gradle/release.gradle')
 
-task sourcesJar(type: Jar) {
-    from android.sourceSets.main.java.srcDirs
-    classifier = 'sources'
-}
+//task sourcesJar(type: Jar) {
+//    from android.sourceSets.main.java.srcDirs
+//    classifier = 'sources'
+//}
 
 def getLibtorchHeadersDir() {
   def abi = ABI_FILTERS.split(",")[0]
@@ -160,4 +159,4 @@ def addFolderToAar(taskName, aarPath, folderPath, folderPathInAar) {
     delete tmpDir
 }
 
-artifacts.add('archives', sourcesJar)
+//artifacts.add('archives', sourcesJar)

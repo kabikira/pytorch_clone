@@ -1,0 +1,31 @@
+{
+	"InstallScripts" : 
+	[
+		"/Users/crafto/pytorch/build_android_arm64-v8a/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/pthreadpool/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/FXdiv/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/cpuinfo/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/pytorch_qnnpack/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/clog/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/psimd/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/fp16/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/NNPACK/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/confu-deps/XNNPACK/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/third_party/fmt/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/torch/headeronly/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/c10/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/c10/test/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/c10/benchmark/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/aten/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/aten/src/ATen/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/aten/src/ATen/quantized/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/aten/src/ATen/nnapi/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/core/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/serialize/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/utils/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/perfkernels/cmake_install.cmake",
+		"/Users/crafto/pytorch/build_android_arm64-v8a/caffe2/torch/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
