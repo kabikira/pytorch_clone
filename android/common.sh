@@ -61,12 +61,17 @@ build_android() {
   do
     echo "abi:$abi"
     ANDROID_BUILD_ROOT="$BUILD_ROOT/build_android_$abi"
+    EXTRA_CMAKE_ARGS=()
+    if command -v ccache >/dev/null 2>&1; then
+      EXTRA_CMAKE_ARGS+=("-DANDROID_CCACHE=$(command -v ccache)")
+    fi
     ANDROID_ABI="$abi" \
       BUILD_ROOT="$ANDROID_BUILD_ROOT" \
       "$PYTORCH_DIR/scripts/build_android.sh" \
-      -DANDROID_CCACHE="$(which ccache)" \
+      "${EXTRA_CMAKE_ARGS[@]}" \
       -DUSE_LITE_INTERPRETER_PROFILER="OFF" \
-      -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384"
+      -DUSE_VULKAN="OFF" \
+      -DCMAKE_SHARED_LINKER_FLAGS="-Wl,-z,max-page-size=16384,-z,common-page-size=16384"
 
     echo "$abi build output lib,include at $ANDROID_BUILD_ROOT/install"
     ln -s "$ANDROID_BUILD_ROOT/install/lib" "$LIB_DIR/$abi"

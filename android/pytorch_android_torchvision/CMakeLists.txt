@@ -12,6 +12,8 @@ file(GLOB pytorch_vision_SOURCES
 add_library(pytorch_vision_jni SHARED
     ${pytorch_vision_SOURCES}
 )
+set(CMAKE_SHARED_LINKER_FLAGS
+  "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384,-z,common-page-size=16384")
 
 target_compile_options(pytorch_vision_jni PRIVATE
   -fexceptions

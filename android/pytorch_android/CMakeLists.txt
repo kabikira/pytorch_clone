@@ -29,12 +29,11 @@ if(NOT TRACE_ENABLED)
   message(STATUS "TRACE_ENABLED OFF")
 endif()
 
-set(USE_VULKAN OFF)
+option(USE_VULKAN "Build PyTorch Android JNI with Vulkan support" OFF)
 
 set(pytorch_android_DIR ${CMAKE_CURRENT_LIST_DIR}/src/main/cpp)
 
 if(ANDROID_ABI)
-  set(USE_VULKAN ON)
   set(libtorch_include_DIR ${pytorch_android_DIR}/libtorch_include/${ANDROID_ABI})
   set(BUILD_SUBDIR ${ANDROID_ABI})
 elseif(BUILD_LIBTORCH_WITH_JNI)
@@ -71,6 +70,8 @@ else()
   )
 endif()
 add_library(${PYTORCH_JNI_TARGET} SHARED ${pytorch_android_SOURCES})
+set(CMAKE_SHARED_LINKER_FLAGS
+  "${CMAKE_SHARED_LINKER_FLAGS} -Wl,-z,max-page-size=16384,-z,common-page-size=16384")
 
 if(APPLE)
   # Need to add rpath so dlopen can find dependencies.
